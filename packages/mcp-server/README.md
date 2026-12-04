@@ -64,7 +64,7 @@ Ask up to 15 questions to Digital Twins. Pass exactly one of `audience`, `audien
 
 | Name | Type | Description |
 |------|------|-------------|
-| `questions` | array, required | A string is an open question. `{ question, choices, multiple? }` is a choice question with 2-20 options. |
+| `questions` | array, required | A string is an open question. `{ question, choices, multiple? }` is a choice question with 2-20 options. Add `media: [{ uri, mediaType, label? }]` to the object to show Twins an image, video or PDF by public `https://` URL. |
 | `audience` | string | Who to ask, in plain words |
 | `audienceId` | string | A saved audience from `list_audiences` |
 | `studyId` | string | A study from `list_studies`; its participants answer |

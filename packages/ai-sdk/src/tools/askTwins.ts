@@ -2,6 +2,23 @@ import { tool } from 'ai';
 import { z } from 'zod';
 import { OriginalVoices, type AskQuestion, type AskResult } from 'originalvoices';
 
+const mediaSchema = z.object({
+  uri: z
+    .string()
+    .regex(/^https:\/\//)
+    .max(1024)
+    .describe('A public https:// URL of the file itself, at most 15 MB, without a redirect or login.'),
+  mediaType: z
+    .enum(['image/png', 'image/jpeg', 'image/webp', 'video/mp4', 'application/pdf'])
+    .describe("The file's media type. It must match the file."),
+  label: z
+    .string()
+    .min(1)
+    .max(64)
+    .optional()
+    .describe('How the question refers to the file, e.g. "A". Shown to the Twins.'),
+});
+
 const questionSchema = z.union([
   z.string().min(1).max(2048),
   z.object({
@@ -13,6 +30,15 @@ const questionSchema = z.union([
       .optional()
       .describe('2-20 distinct options. Omit for an open question.'),
     multiple: z.boolean().optional().describe('Allow several picks. Defaults to false.'),
+    media: z
+      .array(mediaSchema)
+      .min(1)
+      .max(4)
+      .optional()
+      .describe(
+        'Files every Twin sees with this question: images, videos up to 90 seconds or PDFs. ' +
+          'At most 4 per question and 8 different files per ask.'
+      ),
   }),
 ]);
 
@@ -51,7 +77,9 @@ export const askTwinsInputSchema = z.object({
       'The questions to ask, 1-15, in order. An open question is a plain string. A choice question is ' +
         'an object { question, choices: 2-20 distinct options, multiple?: true to allow several picks }. ' +
         'Each Twin answers all questions in one conversation, so an open question after a choice question ' +
-        'can ask why they picked it. Use choice questions when you need numbers or a preference between options.'
+        'can ask why they picked it. Use choice questions when you need numbers or a preference between options. ' +
+        'To show Twins an image, video or PDF, use the object form with media: [{ uri, mediaType, label? }], ' +
+        'where uri is a public https:// URL of the file.'
     ),
   filter: z
     .string()
@@ -85,13 +113,15 @@ function toAskQuestions(questions: AskTwinsInput['questions']): AskQuestion[] {
   return questions.map((q, i): AskQuestion => {
     const id = `q${i + 1}`;
     if (typeof q === 'string') return { id, type: 'open', question: q };
-    if (!q.choices) return { id, type: 'open', question: q.question };
+    const media = q.media ? { media: q.media } : {};
+    if (!q.choices) return { id, type: 'open', question: q.question, ...media };
     return {
       id,
       type: 'choice',
       question: q.question,
       choices: q.choices,
       isMultipleChoice: q.multiple ?? false,
+      ...media,
     };
   });
 }

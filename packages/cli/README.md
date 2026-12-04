@@ -82,6 +82,18 @@ ov ask "What would make you order more often?" \
 
 With `--type choices`, every question gets the same options. Add `--multiple-choice` to allow several picks.
 
+Show Twins an image, video or PDF with your questions:
+
+```bash
+ov ask "Which pack would you pick up first?" \
+  --audience "UK, 18-30, fitness enthusiasts" \
+  --type choices --choices "A,B" \
+  --media "A=https://cdn.example.com/packs/a.png" \
+  --media "B=https://cdn.example.com/packs/b.png"
+```
+
+`--media` takes a public `https://` URL ending in `.png`, `.jpg`, `.webp`, `.mp4` or `.pdf`, up to 15 MB. Write `label=url` to give the file a name Twins see, and repeat the flag for more files (up to 4). Every question gets the same files. Local files aren't supported: host the file first.
+
 Control how many Twins answer:
 
 ```bash
