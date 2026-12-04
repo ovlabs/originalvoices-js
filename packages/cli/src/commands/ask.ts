@@ -32,10 +32,16 @@ const MEDIA_TYPES: Record<string, Media["mediaType"]> = {
   ".pdf": "application/pdf",
 };
 
+// The API's limit per question; --media puts every file on every question.
+const MAX_MEDIA = 4;
+
 /** One --media value: a public https:// URL, or `label=url` to name the file. */
 function parseMedia(value: string): Media {
-  const labelled = value.match(/^([^=/]+)=(https:\/\/.+)$/);
-  const uri = labelled ? labelled[2] : value;
+  // A label is whatever comes before "=https://", unless that is itself part
+  // of a URL (a plain URL with another URL in its query).
+  const split = value.indexOf("=https://");
+  const label = split > 0 && !value.slice(0, split).includes("://") ? value.slice(0, split).trim() : "";
+  const uri = label ? value.slice(split + 1) : value;
   let path: string;
   try {
     const url = new URL(uri);
@@ -47,10 +53,12 @@ function parseMedia(value: string): Media {
   }
   const mediaType = MEDIA_TYPES[path.slice(path.lastIndexOf("."))];
   if (!mediaType) {
-    printError(`--media can't tell the type of ${uri}. The URL must end in .png, .jpg, .webp, .mp4 or .pdf.`);
+    printError(
+      `--media can't tell the type of ${uri}. The URL must end in .png, .jpg, .jpeg, .webp, .mp4 or .pdf.`
+    );
     process.exit(1);
   }
-  return { uri, mediaType, ...(labelled ? { label: labelled[1].trim() } : {}) };
+  return { uri, mediaType, ...(label ? { label } : {}) };
 }
 
 export function registerAskCommand(program: Command): void {
@@ -68,7 +76,13 @@ export function registerAskCommand(program: Command): void {
     .option(
       "--media <url>",
       "Show Twins a file with every question: a public https:// URL of an image, video or PDF, or label=url. Repeat for more files",
-      (value: string, files: Media[]) => [...files, parseMedia(value)],
+      (value: string, files: Media[]) => {
+        if (files.length === MAX_MEDIA) {
+          printError(`--media takes at most ${MAX_MEDIA} files.`);
+          process.exit(1);
+        }
+        return [...files, parseMedia(value)];
+      },
       [] as Media[]
     )
     .option(

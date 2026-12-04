@@ -92,7 +92,7 @@ ov ask "Which pack would you pick up first?" \
   --media "B=https://cdn.example.com/packs/b.png"
 ```
 
-`--media` takes a public `https://` URL ending in `.png`, `.jpg`, `.webp`, `.mp4` or `.pdf`, up to 15 MB. Write `label=url` to give the file a name Twins see, and repeat the flag for more files (up to 4). Every question gets the same files. Local files aren't supported: host the file first.
+`--media` takes a public `https://` URL ending in `.png`, `.jpg`, `.jpeg`, `.webp`, `.mp4` or `.pdf`, up to 15 MB. Keep videos to 90 seconds or less. Write `label=url` to give the file a name Twins see, and repeat the flag for more files (up to 4). Every question gets the same files. Local files aren't supported: host the file first.
 
 Control how many Twins answer:
 

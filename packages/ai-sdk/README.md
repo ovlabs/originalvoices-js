@@ -45,7 +45,7 @@ Asks Digital Twins of real people up to 15 open and choice questions, using `POS
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `questions` | array, required | A string is an open question. `{ question, choices, multiple? }` is a choice question with 2-20 options. Add `media: [{ uri, mediaType, label? }]` to the object to show Twins an image, video or PDF by public `https://` URL. |
+| `questions` | array, required | A string is an open question. `{ question, choices, multiple? }` is a choice question with 2-20 options. Either kind can show Twins files: add `media: [{ uri, mediaType, label? }]` to the object (leave out `choices` for an open question). `uri` is a public `https://` URL of an image, video or PDF, up to 15 MB. At most 4 files per question and 8 per ask; keep videos to 90 seconds or less. |
 | `audience` | `string` | Who to ask, in plain words, e.g. `"UK, 18-30, fitness enthusiasts"` |
 | `audienceId` | `string` | A saved audience from `listAudiences` |
 | `studyId` | `string` | A study from `listStudies`; its participants answer |
