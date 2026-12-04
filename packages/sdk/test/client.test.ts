@@ -31,6 +31,18 @@ test("ask posts to /v1/ask with the key and returns data", async () => {
   });
 });
 
+test("ask sends a question's media as given", async () => {
+  const calls = mockFetch(200, { requestId: "r1", data: { asked: 1 }, error: null });
+  const media = [
+    { uri: "https://cdn.example.com/a.png", mediaType: "image/png" as const, label: "A" },
+  ];
+  await new OriginalVoices({ apiKey: "k" }).ask({
+    target: { audience: "UK adults" },
+    questions: [{ type: "open", question: "What do you make of pack A?", media }],
+  });
+  assert.deepEqual((await calls[0].json()).questions[0].media, media);
+});
+
 test("errors throw OriginalVoicesError with the API's code and message", async () => {
   mockFetch(422, {
     requestId: "r2",

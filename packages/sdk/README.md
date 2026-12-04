@@ -23,6 +23,8 @@ result.questions[0].results;         // [{ choice, count, percentage }, …]
 result.participants[0].answers.why;  // { answer, confidence }
 ```
 
+To show Twins an image, video or PDF with a question, add `media: [{ uri, mediaType, label? }]` to it, where `uri` is a public `https://` URL of the file.
+
 Get an API key at [platform.originalvoices.ai](https://platform.originalvoices.ai) under **Developers → API Keys**.
 
 ## Methods
