@@ -1,6 +1,6 @@
 {
   "name": "@originalvoices/ai-sdk",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Vercel AI SDK tools that provide access to OriginalVoices' network of Digital Twins for real-time audience research",
   "type": "module",
   "main": "./dist/index.js",
@@ -43,7 +43,7 @@
     "directory": "packages/ai-sdk"
   },
   "dependencies": {
-    "originalvoices": "^1.0.0"
+    "originalvoices": "^1.1.0"
   },
   "peerDependencies": {
     "ai": "^6.0.0",

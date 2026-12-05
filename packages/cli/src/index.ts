@@ -10,7 +10,7 @@ const program = new Command();
 program
   .name("ov")
   .description("CLI for the OriginalVoices API")
-  .version("2.0.0")
+  .version("2.1.0")
   .option("--json", "Output raw JSON (for scripting)")
   .hook("preAction", (thisCommand) => {
     const opts = thisCommand.optsWithGlobals();
