@@ -6,7 +6,7 @@ import { OriginalVoices, OriginalVoicesError, type AskQuestion } from "originalv
 
 const server = new McpServer({
   name: "originalvoices",
-  version: "2.0.0",
+  version: "2.1.0",
 });
 
 // Created on first use, so a missing key shows up as a tool error rather than a crash.
