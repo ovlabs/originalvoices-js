@@ -1,6 +1,6 @@
 {
   "name": "@originalvoices/mcp-server",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "mcpName": "io.github.ovlabs/originalvoices",
   "description": "MCP server for OriginalVoices - Ask AI twins questions about any audience",
   "main": "dist/index.js",
@@ -39,7 +39,7 @@
   ],
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.25.2",
-    "originalvoices": "^1.0.0",
+    "originalvoices": "^1.1.0",
     "zod": "^4.3.5"
   },
   "devDependencies": {
