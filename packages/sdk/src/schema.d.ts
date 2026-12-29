@@ -105,7 +105,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description Save the audience of a described ask (POST /v1/ask with target.audience) as exactly the twins who answered it, so later asks reach the same twins. Free and immediate. An ask can be saved for 30 days; saving the same ask again returns the audience already saved from it. 404 when the ask isn't yours, wasn't of a described audience, or is older than that. */
+        /** @description Save the audience of a described ask (POST /v1/ask with target.audience) as exactly the twins who answered it, so later asks reach the same twins. Free and immediate. An ask can be saved for 30 days; saving the same ask again returns the audience already saved from it. 404 when the ask isn't yours, wasn't of a described audience, was answered while part of the search was unavailable (ask again and save that), or is older than that. */
         post: operations["saveAudienceFromAsk"];
         delete?: never;
         options?: never;
@@ -359,6 +359,8 @@ export interface operations {
                             matched: number;
                             /** @description Participants whose answers are returned. */
                             asked: number;
+                            /** @description True when part of the search was unavailable, so some matching or saved participants may be missing. Only ever true or absent, and its absence is not a guarantee that nobody is missing. A replayed response keeps it: to ask again, send a new Idempotency-Key (charged as a new ask). */
+                            partial?: boolean;
                             usage?: {
                                 /** @description Credits deducted during this execution. Replayed responses preserve the original execution summary. */
                                 creditsCharged: number;
